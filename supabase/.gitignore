@@ -1,0 +1,11 @@
+# Supabase
+.branches
+.temp
+
+# Local Edge Function secrets (DATABASE_DESIGN.md 14.6). Never commit.
+functions/.env
+
+# dotenvx
+.env.keys
+.env.local
+.env.*.local
