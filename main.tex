@@ -1,0 +1,218 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{array,tabularx,booktabs,longtable}
+\usepackage[table]{xcolor}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\title{\textbf{TeamPulse} -- Phase 2: Plan \& Execute\\[2pt]\large MS3106 Requirements}
+\author{Moaaz \and Eissa \and Ahmed \and Amr \and Youssef \and Mohamed}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\begin{tabular}{lll}\toprule
+\textbf{No.} & \textbf{Requirement} & \textbf{Where}\\\midrule
+1 & Project Charter & Section 1\\
+2 & Gantt Chart & Section 3 and slide 5\\
+3 & Network Diagram \& Critical Path & Presentation (slide 6)\\
+4 & Stakeholders & Section 2\\
+5 & PERT Estimates & Section 3\\
+6 & Risk List & Section 4\\
+7 & SDLC & Section 5\\
+8 & Progress Report & Section 6\\\bottomrule
+\end{tabular}\end{center}
+
+\begin{center}
+\begin{tabular}{cl}\toprule
+\textbf{Letter} & \textbf{Activity}\\\midrule
+A & Execution plan\\
+B & GitHub repo and Flutter project set-up\\
+C & System and database design\\
+D & Application development\\
+E & System integration and testing\\\bottomrule
+\end{tabular}\end{center}
+\newpage
+
+%================ 1 CHARTER
+\section{Project Charter}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.2cm}L@{}}
+\toprule
+Project name & TeamPulse -- a mobile app that shares out university group-project tasks and tracks progress with proof of work\\
+Charter date & 23 November 2026\\
+Delivery date & 17 December 2026\\
+\midrule
+Business need & Phase 1 found that student teams suffer from unequal workload, unclear ownership, progress that is hard to track and no organised place to discuss. TeamPulse scored 4.45/5 (89\%) against 3.45/5 for UniShelf in the Phase 1 scoring matrix, so it was chosen.\\
+Objectives (SMART) & 1. Deliver a working Flutter + Supabase Android app that covers every Part 2 rubric item.\newline
+2. Each member has his own part to do and commits it from his own GitHub account.\newline
+3. Finish the project by \textbf{14 December 2026} within a budget of 0 EGP (free tiers only).\\
+In scope & Register, log in, settings, light and dark mode; projects and members; tasks, assignment and deadlines; proof of work with camera, GPS, photo upload, proof review and Google Maps; group chat and deadline notifications; AI Task Distributor using Gemini; responsive UI; planning documents and presentations.\\
+Milestones & 1. Project planning completed\newline
+2. Development environment is ready\newline
+3. System and database design finalised\newline
+4. All application features completed\newline
+5. Integration and testing completed\\
+Budget \& resources & 0 EGP: Supabase, Gemini and Google Maps free tiers; GitHub; Overleaf; members' own laptops and Android emulators.\\
+Constraints & Fixed deadline of 14 December 2026; everyone must code, commit under their own account and present; \texttt{main} branch protected (pull request + 1 review).\\
+Success criteria & All rubric features work in the live demo; every member's work is visible in GitHub; plan vs actual is shown honestly.\\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+\textbf{Approval} (signature and date)\\[10pt]
+\begin{tabularx}{\textwidth}{@{}LLLLLL@{}}
+Moaaz\newline\rule{2.3cm}{.4pt} & Eissa\newline\rule{2.3cm}{.4pt} & Ahmed\newline\rule{2.3cm}{.4pt} & Amr\newline\rule{2.3cm}{.4pt} & Youssef\newline\rule{2.3cm}{.4pt} & Mohamed\newline\rule{2.3cm}{.4pt}\\
+\end{tabularx}
+\newpage
+
+%================ 2 STAKEHOLDERS
+\section{Stakeholders}
+Interest = how much the stakeholder cares about the result. Influence = how much they can change it. H = high, M = medium, L = low.
+
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}p{3.6cm}ccLl@{}}
+\toprule
+\textbf{Stakeholder} & \textbf{Interest (what they want)} & \textbf{Int.} & \textbf{Infl.} & \textbf{How we engage them} & \textbf{Strategy}\\\midrule
+Mobile Programming lecturer (assessor) & Working features, AI, Google API, Supabase, camera, GPS & H & H & Week 12 rehearsal feedback & Manage closely\\
+Team members (Moaaz, Eissa, Ahmed, Amr, Youssef, Mohamed) & A clear part each, fair workload, good marks & H & H & GitHub uploads & Manage closely\\
+University students (target users) & An easy way to share tasks and prove who did what & H & L & Phase 1 problem research; app designed around their problems; feedback from classmates in the rehearsal & Keep informed\\
+Other teams (audience) & Interesting presentation, fair questions & M & L & Attend every team's slot; answer their questions & Monitor\\
+\bottomrule
+\end{tabularx}
+\newpage
+
+%================ 3 PERT
+\section{PERT Estimates}
+For every activity three estimates were given in days: \textbf{O} = optimistic, \textbf{M} = most likely, \textbf{P} = pessimistic.
+\[
+TE = \frac{O + 4M + P}{6}
+\]
+
+\begin{tabularx}{\textwidth}{@{}cLrrrlr@{}}
+\toprule
+\textbf{Letter} & \textbf{Activity} & \textbf{O} & \textbf{M} & \textbf{P} & \textbf{Calculation} & \textbf{TE (days)}\\\midrule
+A & Execution plan & 1 & 2 & 3 & $(1 + 4\times2 + 3)/6 = 12/6$ & 2\\
+B & GitHub repo and Flutter project set-up & 0.5 & 1 & 1.5 & $(0.5 + 4\times1 + 1.5)/6 = 6/6$ & 1\\
+C & System and database design & 1 & 2 & 3 & $(1 + 4\times2 + 3)/6 = 12/6$ & 2\\
+D & Application development & 8 & 11 & 14 & $(8 + 4\times11 + 14)/6 = 66/6$ & 11\\
+E & System integration and testing & 2 & 3 & 4 & $(2 + 4\times3 + 4)/6 = 18/6$ & 3\\\midrule
+ & \textbf{Critical path (A$\rightarrow$C$\rightarrow$D$\rightarrow$E)} & & & & & \textbf{18}\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Parallel activities.} After planning (A), setup (B) and design (C) can start together. The team can define tables and relationships without installing Flutter. Development (D) requires both activities to finish. Integration and testing (E) follow development.
+
+
+\subsection*{Gantt chart — planned vs actual}
+\begingroup
+\definecolor{tpPlan}{HTML}{606F84}
+\definecolor{tpActual}{HTML}{255ADA}
+\footnotesize\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}p{3.1cm}*{21}{>{\centering\arraybackslash}p{0.67cm}}@{}}
+\toprule
+\textbf{Activity} & \multicolumn{7}{c}{\textbf{November 2026}} & \multicolumn{14}{c}{\textbf{December 2026}}\\
+\cmidrule(lr){2-8}\cmidrule(lr){9-22}
+& 24 & 25 & 26 & 27 & 28 & 29 & 30 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14\\\midrule
+\textbf{A. Planning} & \cellcolor{tpPlan}\color{white}\bfseries 2 & \cellcolor{tpPlan}\color{white}\bfseries \strut & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5}\\
+ & \cellcolor{tpActual}\color{white}\bfseries 1 &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5}\\\addlinespace[3pt]
+\textbf{B. Setup} & \cellcolor{black!5} &  & \cellcolor{tpPlan}\color{white}\bfseries 1 &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5}\\
+ & \cellcolor{black!5} & \cellcolor{tpActual}\color{white}\bfseries 2 & \cellcolor{tpActual}\color{white}\bfseries \strut &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5}\\\addlinespace[3pt]
+\textbf{C. Design} & \cellcolor{black!5} &  & \cellcolor{tpPlan}\color{white}\bfseries 2 & \cellcolor{tpPlan}\color{white}\bfseries \strut & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5}\\
+ & \cellcolor{black!5} &  & \cellcolor{black!5} & \cellcolor{tpActual}\color{white}\bfseries \strut & \cellcolor{tpActual}\color{white}\bfseries 3 & \cellcolor{tpActual}\color{white}\bfseries \strut & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5}\\\addlinespace[3pt]
+\textbf{D. Development} & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{tpPlan}\color{white}\bfseries \strut & \cellcolor{tpPlan}\color{white}\bfseries \strut & \cellcolor{tpPlan}\color{white}\bfseries \strut & \cellcolor{tpPlan}\color{white}\bfseries \strut & \cellcolor{tpPlan}\color{white}\bfseries \strut & \cellcolor{tpPlan}\color{white}\bfseries 11 & \cellcolor{tpPlan}\color{white}\bfseries \strut & \cellcolor{tpPlan}\color{white}\bfseries \strut & \cellcolor{tpPlan}\color{white}\bfseries \strut & \cellcolor{tpPlan}\color{white}\bfseries \strut & \cellcolor{tpPlan}\color{white}\bfseries \strut &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5}\\
+ & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{tpActual}\color{white}\bfseries \strut & \cellcolor{tpActual}\color{white}\bfseries \strut & \cellcolor{tpActual}\color{white}\bfseries \strut & \cellcolor{tpActual}\color{white}\bfseries \strut & \cellcolor{tpActual}\color{white}\bfseries \strut & \cellcolor{tpActual}\color{white}\bfseries 12 & \cellcolor{tpActual}\color{white}\bfseries \strut & \cellcolor{tpActual}\color{white}\bfseries \strut & \cellcolor{tpActual}\color{white}\bfseries \strut & \cellcolor{tpActual}\color{white}\bfseries \strut & \cellcolor{tpActual}\color{white}\bfseries \strut & \cellcolor{tpActual}\color{white}\bfseries \strut & \cellcolor{black!5} &  & \cellcolor{black!5}\\\addlinespace[3pt]
+\textbf{E. Testing} & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} & \cellcolor{tpPlan}\color{white}\bfseries \strut & \cellcolor{tpPlan}\color{white}\bfseries 3 & \cellcolor{tpPlan}\color{white}\bfseries \strut & \cellcolor{black!5} &  & \cellcolor{black!5}\\
+ & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{black!5} &  & \cellcolor{tpActual}\color{white}\bfseries 2 & \cellcolor{tpActual}\color{white}\bfseries \strut & \cellcolor{black!5}\\\bottomrule
+\end{tabular}
+
+\textcolor{tpPlan}{\rule{1em}{0.8em}} Planned (18 days) \qquad \textcolor{tpActual}{\rule{1em}{0.8em}} Actual (20 days) \qquad Bar labels show calendar days.
+\endgroup
+
+The plan starts B and C together on 26 November. The team actually finished setup on 26 November and began design the following day.
+
+\newpage
+
+%================ 4 RISK LIST
+\section{Risk List}
+Each risk is written as \textbf{cause $\rightarrow$ event $\rightarrow$ effect}. Response types: \textbf{Avoid}, \textbf{Reduce}, \textbf{Transfer}, \textbf{Accept}.
+
+{\small
+\begin{longtable}{@{}p{5.4cm}p{4.3cm}p{1.6cm}p{4.6cm}@{}}
+\toprule
+\textbf{Risk (cause $\rightarrow$ event $\rightarrow$ effect)} & \textbf{Response} & \textbf{Status} & \textbf{Happened? How handled}\\\midrule\endhead
+Students forget to update their tasks (Phase 1 SWOT) $\rightarrow$ progress shown is out of date $\rightarrow$ app loses its value & \textbf{Reduce:} deadline notifications, and photo proof needed to finish a task & Closed & No. Both features were built.\\
+Free Gemini API key may not work without billing $\rightarrow$ no AI feature $\rightarrow$ 15 Part 2 marks lost & \textbf{Reduce:} test the key early; any provider with a free key is the fallback & Closed & No. The Gemini key was saved as a Supabase secret and works.\\
+Google Sign-In needs extra set-up on every laptop $\rightarrow$ no working Google API $\rightarrow$ 10 marks lost & \textbf{Avoid:} use Google Maps as the Google API and drop Google Sign-In & Closed & No. Google Maps was built into proof of work.\\
+Gemini ``thinks'' for about 27 seconds before answering $\rightarrow$ the function times out (20-second limit) $\rightarrow$ the AI shows ``unavailable'' & \textbf{Reduce:} raise the time limit to 60 seconds; use ``low thinking'' for project planning; log the response time & Closed & \textbf{Yes,} during integration and testing (E). Fixed the same day; tests pass in about 28 seconds.\\
+Free Supabase project can be paused or hit its limits $\rightarrow$ backend down $\rightarrow$ live demo fails & \textbf{Transfer:} hosting, backups and uptime are handled by Supabase; we open the project the day before the demo & Open & Not yet.\\
+Proof photos are never deleted $\rightarrow$ storage fills up $\rightarrow$ uploads fail & \textbf{Accept:} automatic clean-up & Open & No.\\
+\bottomrule
+\end{longtable}}
+\newpage
+
+%================ 5 SDLC
+\section{SDLC}
+\textbf{Waterfall}
+
+\textbf{Why it fits.} We followed Waterfall because the requirements and deadline were fixed. After planning (A), we completed setup (B) and system and database design (C) before starting development (D). The plan allowed B and C to overlap, but we finished setup before starting design. During integration and testing (E), we tested the complete app and fixed the AI timeout.
+
+{\small
+\begin{tabularx}{\textwidth}{@{}p{2.1cm}Lp{4.4cm}@{}}
+\toprule
+\textbf{Stage} & \textbf{What our team actually did} & \textbf{Evidence}\\\midrule
+Planning & Reviewed the Phase 1 brief and the requirements PDF; wrote the execution plan (A); wrote the charter, stakeholders and first risk list; gave each member his own part. & Overleaf.\\
+Requirements & Set up the Flutter project and the GitHub repo (B). Made the scope decisions: Google Maps as the Google API, AI Task Distributor as the AI feature. & \\
+Design & System and database design covered the app architecture (feature folders, Provider, go\_router) and the database (tables, Row Level Security, workflow functions \texttt{start\_task}, \texttt{submit\_proof}, \texttt{review\_proof}) (C). The AI feature was designed so the leader approves every suggestion. & \texttt{ARCHITECTURE.md}, \texttt{DATABASE\_DESIGN.md}.\\
+Build & Built and deployed the database; built the shared foundation; built login, register and settings; built projects, tasks, proof of work with camera, GPS and Maps, chat and notifications, and the AI Task Distributor (D). & GitHub commits and pull requests; \texttt{CONTRIBUTIONS.md}.\\
+Testing & 328 database tests; 69 foundation tests; widget and unit tests for every part, 133 passing at the end of integration and testing (E); manual tests on the Android emulator. A test found the AI timeout, which was fixed by raising the limit to 60 seconds. & \texttt{DATABASE\_VALIDATION.md}; \texttt{test/} folder; project log test tables.\\
+Acceptance & Every change needed a pull request approved by another member before merging into the protected \texttt{main} branch. Final acceptance by the lecturers is the Week 12 rehearsal. & GitHub approvals.\\
+Review & We compared plan with actual and updated the risk list. Lessons: (1) everyone must commit from his own account from day one; (2) test external APIs such as Gemini early, because response time can break a feature. Week 12 rehearsal feedback will be applied before the final exam. & Risk list (Section 4); Gantt chart (PowerPoint).\\
+\bottomrule
+\end{tabularx}}
+
+\newpage
+%================ 6 PROGRESS REPORT
+\section{Progress Report}
+\textbf{Reporting period} \quad 23 November--13 December 2026
+
+\subsection*{Two-week update \hfill 23 November--6 December}
+The team agreed on the execution plan on 24 November and created the GitHub repository on 25 November. Flutter setup ended on 26 November. System and database design ran from 27 to 29 November. The team deployed the Supabase database on 30 November and tested the shared app on an Android emulator on 1 December.
+
+\textbf{Milestone reached.} The app and database were ready for feature development. On 2 December, the team assigned the work areas. The team also agreed that project leaders would review AI suggestions before assigning tasks.
+
+\subsection*{Final update \hfill 7--13 December}
+Development ran from 30 November to 11 December. The team integrated and tested the features on 12 and 13 December. On 13 December, the team tested the Gemini integration on the emulator. The project planner could break a project into tasks and suggest an assignee for each one.
+
+\textbf{Activities completed by the final review, grouped by assigned work area}
+
+{\small\begin{tabularx}{\textwidth}{@{}p{1.9cm}L@{}}
+\toprule
+\textbf{Member} & \textbf{Work included in the application}\\\midrule
+Eissa & Configured Flutter and Android, built shared interface components, and added group chat, message handling and deadline notifications.\\
+Moaaz & Defined the initial database tables and added project creation, member management and progress tracking. Maintained the project log.\\
+Amr & Added Supabase functions and triggers, connected Gemini to the task distributor and added automated project planning.\\
+Mohamed & Documented the app architecture and added registration, login, navigation, themes, notification settings and database access policies.\\
+Youssef & Documented the database design and built the task list and forms for creating tasks, assigning members, setting priorities and deadlines, and updating status.\\
+Ahmed & Added photo storage, GPS capture, a map view and screens for submitting and reviewing proof of work. The team kept automatic photo cleanup paused.\\
+\bottomrule
+\end{tabularx}}
+
+\subsection*{Planned vs actual}
+{\small\begin{tabularx}{\textwidth}{@{}Lllc@{}}
+\toprule
+\textbf{Activity} & \textbf{Planned dates} & \textbf{Actual dates} & \textbf{Days (plan / actual)}\\\midrule
+A \quad Execution plan & 24--25 Nov & 24 Nov & 2 / 1\\
+B \quad GitHub repo and Flutter project setup & 26 Nov & 25--26 Nov & 1 / 2\\
+C \quad System and database design & 26--27 Nov & 27--29 Nov & 2 / 3\\
+D \quad Application development & 28 Nov--8 Dec & 30 Nov--11 Dec & 11 / 12\\
+E \quad System integration and testing & 9--11 Dec & 12--13 Dec & 3 / 2\\\midrule
+\textbf{Project duration} & 24 Nov--11 Dec & 24 Nov--13 Dec & \textbf{18 / 20}\\
+\bottomrule
+\end{tabularx}}
+
+The plan allowed 18 days, with setup and design in parallel. The team completed them in sequence and \textbf{finished in 20 days on 13 December}, two days later than planned and one day before the deadline.
+\end{document}
